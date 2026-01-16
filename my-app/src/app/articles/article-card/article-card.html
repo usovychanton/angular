@@ -1,0 +1,12 @@
+<article>
+  <header>
+    <h2><a [routerLink]="['/articles', id()]">{{ title() }}</a></h2>
+  </header>
+
+  <p>{{ description() }}</p>
+
+  <footer>
+    <a [routerLink]="['/articles', id()]">Learn more...</a>
+  </footer>
+
+</article>

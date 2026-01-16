@@ -1,0 +1,173 @@
+/* ============================================
+   DARK THEME — Modern, Clean, Pico-Compatible
+   ============================================ */
+
+/* ====== BASE STYLES ====== */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f0f11; /* глубокий тёмный */
+  color: #e6e6e6;       /* светлый текст */
+  font-family: system-ui, sans-serif;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Грид */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ====== HEADER ====== */
+
+header {
+  background: #18181b;   /* тёмный графит */
+  border-bottom: 1px solid #2a2a2d;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  margin: 0;
+  color: #fff;
+}
+
+header nav ul {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+}
+
+header nav a {
+  font-weight: 500;
+  color: #c3c3c7;
+  transition: 0.2s ease;
+}
+
+header nav a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 4px #9333ea; /* небольшой эффект */
+}
+
+/* ====== FOOTER ====== */
+
+footer {
+  background: #18181b;
+  color: #bbb;
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  text-align: center;
+  border-top: 1px solid #2a2a2d;
+}
+
+/* ====== ARTICLE CARD ====== */
+
+article {
+  background: #1c1c20; /* тёмная карточка */
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  border: 1px solid #27272a;
+  transition: 0.25s ease;
+}
+
+article:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  transform: translateY(-4px);
+}
+
+article h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  color: #fafafa;
+}
+
+article p {
+  color: #cdcdcd;
+}
+
+article footer {
+  margin-top: 1rem;
+}
+
+article footer a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #a855f7;      /* фиолетовый акцент */
+}
+
+article footer a:hover {
+  opacity: 0.85;
+  text-shadow: 0 0 6px rgba(168,85,247,0.6);
+}
+
+/* ====== ARTICLE FORM ====== */
+
+form {
+  background: #1c1c20;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #27272a;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+form input,
+form textarea {
+  background: #121215;
+  color: #e4e4e7;
+  border: 1px solid #2d2d32;
+}
+
+form textarea {
+  min-height: 130px;
+}
+
+form button {
+  width: 100%;
+  margin-top: 0.7rem;
+}
+
+/* ====== MAIN TEXT BLOCK ====== */
+
+main .container h1 {
+  margin-bottom: 0.3rem;
+  color: #f4f4f5;
+}
+
+main .container p {
+  margin-bottom: 1.2rem;
+  opacity: 0.85;
+}
+
+/* ====== BUTTON IMPROVE ====== */
+
+a.contrast,
+button {
+  background: #a855f7; /* фиолет */
+  border: none;
+  color: white;
+}
+
+a.contrast:hover,
+button:hover {
+  opacity: 0.9;
+}
+
+/* ====== RESPONSIVE ====== */
+
+@media (max-width: 480px) {
+  header nav ul {
+    flex-direction: column;
+  }
+}

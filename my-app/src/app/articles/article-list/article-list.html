@@ -1,0 +1,13 @@
+<section class="grid">
+  <app-article-card
+    *ngFor="let a of articles()"
+    [id]="a.id"
+    [title]="a.title"
+    [description]="a.description"
+    [content]="a.content">
+  </app-article-card>
+
+  <a routerLink="/new-article" class="contrast">
+    Create new article
+  </a>
+</section>

@@ -1,0 +1,5 @@
+.actions {
+    display: flex;       /* Включаем Flexbox */
+    gap: 15px;          /* Расстояние между кнопками */
+    margin-top: 30px;    /* Отступ от текста статьи */
+}

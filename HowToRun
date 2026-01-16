@@ -1,0 +1,7 @@
+To launch the website and view the articles stored on the server, first start the server with this command:
+
+node server/server.js
+
+After that, you can launch the application itself by navigating to the my-app folder and executing the command:
+
+ng serve
