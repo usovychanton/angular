@@ -5,7 +5,6 @@ import { RouterLink, RouterOutlet } from "@angular/router";
   selector: 'app-main',
   imports: [RouterOutlet],
   templateUrl: './main.html',
-  styleUrl: '../app.css',
 })
 export class Main {
   

@@ -1,12 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { NgFor } from '@angular/common';
+import { CommonModule, NgFor } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ArticleCard } from '../article-card/article-card';
 import { ArticleService } from '../article.service';
+import { ButtonModule } from 'primeng/button';
+import { TableModule } from 'primeng/table';
 
 @Component({
   selector: 'app-article-list',
-  imports: [ArticleCard, NgFor, RouterLink],
+  imports: [CommonModule, RouterLink, ButtonModule, ArticleCard, TableModule],
   templateUrl: './article-list.html',
   styleUrl: './article-list.css',
 })

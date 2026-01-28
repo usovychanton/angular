@@ -1,14 +1,24 @@
-<form (ngSubmit)="submit()">
-  <h2>Add new article</h2>
+<div class="max-w-2xl mx-auto bg-zinc-900 p-8 rounded-2xl border border-zinc-800 shadow-2xl">
+  <h2 class="text-2xl font-bold mb-6 text-white flex items-center gap-3">
+    <i class="pi pi-plus-circle text-purple-500"></i> Add New Article
+  </h2>
 
-  <label for="title">Title:</label>
-  <input type="text" id="title" [(ngModel)]="title" name="title">
+  <form (ngSubmit)="submit()" class="flex flex-col gap-5">
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-400 font-medium ml-1">Title</label>
+      <input pInputText type="text" [(ngModel)]="title" name="title" class="w-full bg-zinc-950! border-zinc-800!" />
+    </div>
 
-  <label for="title">Description:</label>
-  <input type="text" id="title" [(ngModel)]="description" name="description">
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-400 font-medium ml-1">Description</label>
+      <input pInputText type="text" [(ngModel)]="description" name="description" class="w-full bg-zinc-950! border-zinc-800!" />
+    </div>
 
-  <label for="text">Text:</label>
-  <textarea id="text" [(ngModel)]="content" name="text"></textarea>
+    <div class="flex flex-col gap-2">
+      <label class="text-zinc-400 font-medium ml-1">Content</label>
+      <textarea pInputTextarea [(ngModel)]="content" name="text" rows="5" class="w-full bg-zinc-950! border-zinc-800!"></textarea>
+    </div>
 
-  <button type="submit">Create</button>
-</form>
+    <p-button type="submit" label="Publish Article" icon="pi pi-check" severity="help" class="mt-2" />
+  </form>
+</div>

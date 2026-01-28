@@ -9,7 +9,6 @@ import { RouterOutlet } from "@angular/router";
   standalone: true,
   imports: [Header, Footer, Main, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('my-app');

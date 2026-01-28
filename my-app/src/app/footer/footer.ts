@@ -3,8 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-footer',
   imports: [],
-  templateUrl: './footer.html',
-  styleUrl: '../app.css',
+  templateUrl: './footer.html'
 })
 export class Footer {
 

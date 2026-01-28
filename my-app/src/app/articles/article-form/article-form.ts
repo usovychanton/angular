@@ -2,11 +2,16 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ArticleService } from '../article.service';
+import { InputTextModule } from 'primeng/inputtext';
+import { TextareaModule } from 'primeng/textarea';
+import { ButtonModule } from 'primeng/button';
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+
 
 @Component({
   selector: 'app-article-form',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, InputTextModule, TextareaModule, ButtonModule, ReactiveFormsModule],
   templateUrl: './article-form.html',
   styleUrl: './article-form.css'
 })
@@ -32,11 +37,23 @@ export class ArticleForm implements OnInit {
     }
   }
 
+  articleForm = new FormGroup({
+    title: new FormControl('', [
+      Validators.required, 
+      Validators.minLength(5)
+    ]),
+    description: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(100)
+    ]),
+    content: new FormControl('', [
+      Validators.required,
+      Validators.minLength(20)
+    ])
+  });
+
   submit() {
-    if (!this.title().trim() || !this.content().trim() || !this.description().trim()) {
-      alert('Please fill the title, description and content!');
-      return;
-    }
+    
 
     const articleData = {
       title: this.title(),
@@ -44,7 +61,8 @@ export class ArticleForm implements OnInit {
       content: this.content()
     };
 
-    if (this.editId) {
+    if (this.articleForm.valid) {
+      if (this.editId) {
       this.articleService.updateArticle(parseInt(this.editId), articleData).subscribe(() => {
         this.router.navigate(['/articles', this.editId]);
       });
@@ -53,5 +71,11 @@ export class ArticleForm implements OnInit {
         this.router.navigate(['/']);
       });
     }
+    } else {
+      this.articleForm.markAllAsTouched();
+    }
+
+    
   }
 }
+

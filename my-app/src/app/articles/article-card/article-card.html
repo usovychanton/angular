@@ -1,12 +1,14 @@
-<article>
-  <header>
-    <h2><a [routerLink]="['/articles', id()]">{{ title() }}</a></h2>
-  </header>
-
-  <p>{{ description() }}</p>
-
-  <footer>
-    <a [routerLink]="['/articles', id()]">Learn more...</a>
-  </footer>
-
-</article>
+<p-card [header]="title()" styleClass="h-full flex flex-col shadow-md hover:shadow-xl transition-shadow duration-300 border border-zinc-800 bg-zinc-900">
+  <p class="text-zinc-400 mb-6 flex-grow">
+    {{ description() }}
+  </p>
+  
+  <ng-template pTemplate="footer">
+    <div class="flex items-center justify-between">
+      <a [routerLink]="['/articles', id()]" 
+         class="text-purple-500 hover:text-purple-400 font-semibold text-sm flex items-center gap-2 transition-colors">
+        Learn more <i class="pi pi-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </ng-template>
+</p-card>

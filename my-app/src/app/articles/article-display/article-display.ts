@@ -2,11 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { ArticleService } from '../article.service';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-article-display',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ButtonModule],
   templateUrl: './article-display.html',
   styleUrl: './article-display.css',
 })
