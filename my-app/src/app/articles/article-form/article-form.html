@@ -1,24 +1,38 @@
-<div class="max-w-2xl mx-auto bg-zinc-900 p-8 rounded-2xl border border-zinc-800 shadow-2xl">
-  <h2 class="text-2xl font-bold mb-6 text-white flex items-center gap-3">
-    <i class="pi pi-plus-circle text-purple-500"></i> Add New Article
+<div class="max-w-2xl mx-auto p-8 rounded-2xl border border-zinc-800 shadow-2xl">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+    <i class="pi pi-plus-circle text-purple-500"></i> 
+    {{ editId ? 'Edit Article' : 'Add New Article' }}
   </h2>
 
-  <form (ngSubmit)="submit()" class="flex flex-col gap-5">
+  <form [formGroup]="articleForm" (ngSubmit)="submit()" class="flex flex-col gap-5">
     <div class="flex flex-col gap-2">
-      <label class="text-zinc-400 font-medium ml-1">Title</label>
-      <input pInputText type="text" [(ngModel)]="title" name="title" class="w-full bg-zinc-950! border-zinc-800!" />
+      <label class=" font-medium ml-1">Title</label>
+      <input pInputText formControlName="title" class="w-full bg-zinc-950! border-zinc-800!" 
+             [class.ng-invalid]="articleForm.get('title')?.invalid && articleForm.get('title')?.touched" />
+      <small *ngIf="articleForm.get('title')?.invalid && articleForm.get('title')?.touched" class="text-red-400 ml-1">
+        Title is required (min 5 chars)
+      </small>
     </div>
 
     <div class="flex flex-col gap-2">
-      <label class="text-zinc-400 font-medium ml-1">Description</label>
-      <input pInputText type="text" [(ngModel)]="description" name="description" class="w-full bg-zinc-950! border-zinc-800!" />
+      <label class=" font-medium ml-1">Description</label>
+      <input pInputText formControlName="description" class="w-full bg-zinc-950! border-zinc-800!"
+             [class.ng-invalid]="articleForm.get('description')?.invalid && articleForm.get('description')?.touched" />
+      <small *ngIf="articleForm.get('description')?.invalid && articleForm.get('description')?.touched" class="text-red-400 ml-1">
+        Description is required (max 100 chars)
+      </small>
     </div>
 
     <div class="flex flex-col gap-2">
-      <label class="text-zinc-400 font-medium ml-1">Content</label>
-      <textarea pInputTextarea [(ngModel)]="content" name="text" rows="5" class="w-full bg-zinc-950! border-zinc-800!"></textarea>
+      <label class=" font-medium ml-1">Content</label>
+      <textarea pInputTextarea formControlName="content" rows="5" class="w-full bg-zinc-950! border-zinc-800!"
+                [class.ng-invalid]="articleForm.get('content')?.invalid && articleForm.get('content')?.touched"></textarea>
+      <small *ngIf="articleForm.get('content')?.invalid && articleForm.get('content')?.touched" class="text-red-400 ml-1">
+        Content is too short (min 20 chars)
+      </small>
     </div>
 
-    <p-button type="submit" label="Publish Article" icon="pi pi-check" severity="help" class="mt-2" />
+    <p-button type="submit" [label]="editId ? 'Update Article' : 'Publish Article'" 
+              icon="pi pi-check" severity="help" class="mt-2" [disabled]="articleForm.invalid" />
   </form>
 </div>

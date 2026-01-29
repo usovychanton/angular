@@ -2,13 +2,13 @@
   <div class="max-w-3xl mx-auto py-10">
     <p-button label="Back to list" icon="pi pi-arrow-left" [text]="true" routerLink="/" severity="secondary" class="mb-6" />
     
-    <h1 class="text-4xl font-extrabold text-white mb-6 leading-tight">{{article().title}}</h1>
+    <h1 class="text-4xl font-extrabold mb-6 leading-tight">{{article().title}}</h1>
     
-    <div class="prose prose-invert max-w-none mb-10 text-zinc-300 text-lg leading-relaxed">
+    <div class="prose prose-invert max-w-none mb-10 text-lg leading-relaxed">
       {{article().content}}
     </div>
 
-    <div class="flex gap-4 p-6 bg-zinc-900 rounded-xl border border-zinc-800">
+    <div class="flex gap-4 p-6 rounded-xl border border-zinc-800">
       <p-button label="Edit Article" icon="pi pi-pencil" severity="secondary" [routerLink]="['/edit', article().id]" />
       <p-button label="Delete" icon="pi pi-trash" severity="danger" [outlined]="true" (onClick)="onDelete(article().id)" />
     </div>

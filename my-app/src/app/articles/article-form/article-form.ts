@@ -20,62 +20,40 @@ export class ArticleForm implements OnInit {
   private route = inject(ActivatedRoute);
   private articleService = inject(ArticleService);
 
-  title = signal('');
-  description = signal('');
-  content = signal('');
   editId: string | null = null;
+
+  articleForm = new FormGroup({
+    title: new FormControl('', [Validators.required, Validators.minLength(5)]),
+    description: new FormControl('', [Validators.required, Validators.maxLength(100)]),
+    content: new FormControl('', [Validators.required, Validators.minLength(20)])
+  });
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.editId = id;
       this.articleService.getArticle(parseInt(id)).subscribe((data: any) => {
-        this.title.set(data.title);
-        this.description.set(data.description);
-        this.content.set(data.content);
+        this.articleForm.patchValue(data);
       });
     }
   }
 
-  articleForm = new FormGroup({
-    title: new FormControl('', [
-      Validators.required, 
-      Validators.minLength(5)
-    ]),
-    description: new FormControl('', [
-      Validators.required,
-      Validators.maxLength(100)
-    ]),
-    content: new FormControl('', [
-      Validators.required,
-      Validators.minLength(20)
-    ])
-  });
-
   submit() {
-    
+    if (this.articleForm.invalid) {
+      this.articleForm.markAllAsTouched();
+      return;
+    }
 
-    const articleData = {
-      title: this.title(),
-      description: this.description(),
-      content: this.content()
-    };
+    const articleData = this.articleForm.value;
 
-    if (this.articleForm.valid) {
-      if (this.editId) {
-      this.articleService.updateArticle(parseInt(this.editId), articleData).subscribe(() => {
+    if (this.editId) {
+      this.articleService.updateArticle(parseInt(this.editId), articleData as any).subscribe(() => {
         this.router.navigate(['/articles', this.editId]);
       });
     } else {
-      this.articleService.addArticle({ ...articleData, id: Date.now() }).subscribe(() => {
+      this.articleService.addArticle({ ...articleData, id: Date.now() } as any).subscribe(() => {
         this.router.navigate(['/']);
       });
     }
-    } else {
-      this.articleForm.markAllAsTouched();
-    }
-
-    
   }
 }
-

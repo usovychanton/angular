@@ -1,10 +1,10 @@
-<div class="space-y-8">
+<div class="space-y-8 p-4">
   <div class="flex justify-between items-center">
-    <h1 class="text-3xl font-bold text-white">Latest Articles</h1>
+    <h1 class="text-3xl font-bold tracking-tight">Latest Articles</h1>
     <p-button label="Create new" icon="pi pi-plus" routerLink="/new-article" severity="help" />
   </div>
 
-  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> <!--How many articles should be on mobile/tablet/desktop -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" [@listAnimation]="articles()">
     @for (a of articles(); track a.id) {
       <app-article-card
         [id]="a.id"
@@ -14,23 +14,26 @@
       </app-article-card>
     }
   </section>
-  <div class="mt-20">
-    <h2 class="text-xl font-bold mb-4 text-zinc-400">Table example</h2>
+
+  <div class="mt-20 p-6 rounded-xl border border-zinc-800">
+    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+      <i class="pi pi-database text-purple-500"></i> Quick View
+    </h2>
     <p-table [value]="articles()" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
           <tr>
-              <th>ID</th>
-              <th>Title</th>
-              <th>Description</th>
+              <th class="bg-zinc-900! text-zinc-300!">ID</th>
+              <th class="bg-zinc-900! text-zinc-300!">Title</th>
+              <th class="bg-zinc-900! text-zinc-300!">Description</th>
           </tr>
       </ng-template>
       <ng-template pTemplate="body" let-article>
-          <tr class="text-zinc-400">
+          <tr class=" ">
               <td>{{ article.id }}</td>
               <td>{{ article.title }}</td>
               <td>{{ article.description }}</td>
           </tr>
       </ng-template>
-  </p-table>
+    </p-table>
   </div>
 </div>

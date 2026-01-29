@@ -1,10 +1,21 @@
+@import "primeicons/primeicons.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Твой базовый фон, раз уж Tailwind пока тупит */
 body {
-  background-color: #09090b;
-  color: #fafafa;
-  margin: 0;
+  @apply transition-colors duration-300;
+}
+
+/* Светлая тема по умолчанию */
+body {
+  background-color: #ffffff;
+  color: #18181b; /* zinc-900 */
+}
+
+/* Темная тема */
+.app-dark body {
+  background-color: #09090b; /* zinc-950 */
+  color: #fafafa; /* zinc-50 */
 }
