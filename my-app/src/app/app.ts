@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
 import { Main } from './main/main';
-import { RouterOutlet } from "@angular/router";
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',

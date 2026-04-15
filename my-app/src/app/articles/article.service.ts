@@ -6,7 +6,7 @@ import {HttpClient} from '@angular/common/http';
 })
 export class ArticleService {
   private http = inject(HttpClient);
-  private apiUrl = "http://localhost:3000/api/articles";
+  private apiUrl = 'http://localhost:3000/api/articles';
 
   articles = signal<{id: number;title:string; description: string; content:string}[]>([]);
 

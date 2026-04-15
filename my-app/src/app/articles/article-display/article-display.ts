@@ -1,8 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArticleService } from '../article.service';
 import { ButtonModule } from 'primeng/button';
+import { HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-article-display',
@@ -32,4 +32,19 @@ export class ArticleDisplay {
       this.router.navigate(['/']);
     });
   }
+
+  @HostListener('window:keydown', ['$event'])
+handleKeyboardEvent(event: KeyboardEvent) {
+  if (event.key.toLowerCase() === 'e') {
+    this.router.navigate(['/edit', this.article().id]);
+  }
+
+  if (event.key === 'Delete' || event.key.toLowerCase() === 'd') {
+    this.onDelete(this.article().id);
+  }
+
+  if (event.key === 'Backspace' || event.key === 'ArrowLeft') {
+    this.router.navigate(['/']);
+  }
+}
 }
